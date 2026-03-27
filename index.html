@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZBR Performance Quadrant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+/* ═══════════════════════════════════════════
+   LIGHT MODE (default)
+   ═══════════════════════════════════════════ */
+:root{
+  --bg:#F1F5F8;
+  --card:#FFFFFF;
+  --card-hover:#FAFAFA;
+  --plot-bg:#F1F5F8;
+  --border:rgba(0,0,0,.06);
+  --border-2:rgba(0,0,0,.04);
+  --grid:rgba(0,0,0,.07);
+
+  --dark-green:#103426;
+  --teal:#00D2B9;
+  --mint:#3BE6B3;
+  --light-mint:#B8EFE6;
+  --pale-mint:#E8F8F5;
+
+  --red:#FF4635;
+  --green:#0A7D5A;
+  --yellow:#E0B642;
+
+  --text-1:#1A1A2E;
+  --text-2:#4A5568;
+  --text-3:#718096;
+  --text-inv:#FFFFFF;
+
+  --stat-g-bg:rgba(10,125,90,.05);
+  --stat-g-bd:var(--green);
+  --stat-r-bg:rgba(255,70,53,.04);
+  --stat-r-bd:var(--red);
+  --stat-n-bg:rgba(0,0,0,.015);
+  --stat-n-bd:#d4d4d4;
+
+  --gap-bg:rgba(224,182,66,.08);
+  --gap-bd:rgba(224,182,66,.22);
+  --gap-text:#92400e;
+  --math-bg:var(--pale-mint);
+  --math-bd:rgba(59,230,179,.22);
+
+  --overlay:rgba(26,26,46,.22);
+  --sheet-handle:#d4d4d4;
+
+  --shadow-sm:0 1px 2px rgba(0,0,0,.05);
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:0 4px 8px -1px rgba(0,0,0,.08),0 2px 4px -2px rgba(0,0,0,.04);
+  --shadow-lg:0 10px 20px -4px rgba(0,0,0,.1),0 4px 8px -4px rgba(0,0,0,.06);
+  --r:8px;--r-md:12px;--r-lg:16px;
+
+  --zt-green-lo:rgba(10,125,90,.02);
+  --zt-green-hi:rgba(10,125,90,.045);
+  --zt-amber:rgba(224,182,66,.025);
+  --zt-red:rgba(255,70,53,.025);
+
+  --bub-border:rgba(255,255,255,.8);
+  --bub-glow:rgba(255,255,255,.4);
+  --close-hover:var(--bg);
+  --scrollbar:rgba(0,0,0,.1);
+}
+
+/* ═══════════════════════════════════════════
+   DARK MODE
+   ═══════════════════════════════════════════ */
+html.dark{
+  --bg:#0B1120;
+  --card:#111827;
+  --card-hover:#1a2235;
+  --plot-bg:#0f172a;
+  --border:rgba(255,255,255,.06);
+  --border-2:rgba(255,255,255,.04);
+  --grid:rgba(255,255,255,.07);
+
+  --dark-green:#0f3326; /* Improved contrast vs card bg */
+
+  --teal:#00E8CC;
+  --mint:#4AEDC0;
+  --light-mint:#a0e8d8;
+  --pale-mint:rgba(59,230,179,.08);
+
+  --red:#FF6B5A;
+  --green:#34D399;
+  --yellow:#FBBF24;
+
+  --text-1:#E5E7EB;
+  --text-2:#9CA3AF;
+  --text-3:#6B7280;
+  --text-inv:#FFFFFF;
+
+  --stat-g-bg:rgba(52,211,153,.08);
+  --stat-g-bd:#34D399;
+  --stat-r-bg:rgba(255,107,90,.08);
+  --stat-r-bd:#FF6B5A;
+  --stat-n-bg:rgba(255,255,255,.03);
+  --stat-n-bd:#374151;
+
+  --gap-bg:rgba(251,191,36,.06);
+  --gap-bd:rgba(251,191,36,.18);
+  --gap-text:#FCD34D;
+  --math-bg:rgba(52,211,153,.06);
+  --math-bd:rgba(52,211,153,.15);
+
+  --overlay:rgba(0,0,0,.5);
+  --sheet-handle:#374151;
+
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+  --shadow:0 1px 3px rgba(0,0,0,.4),0 1px 2px rgba(0,0,0,.2);
+  --shadow-md:0 4px 8px -1px rgba(0,0,0,.4),0 2px 4px -2px rgba(0,0,0,.2);
+  --shadow-lg:0 10px 20px -4px rgba(0,0,0,.5),0 4px 8px -4px rgba(0,0,0,.3);
+
+  --zt-green-lo:rgba(52,211,153,.015);
+  --zt-green-hi:rgba(52,211,153,.035);
+  --zt-amber:rgba(251,191,36,.02);
+  --zt-red:rgba(255,107,90,.02);
+
+  --bub-border:rgba(255,255,255,.2);
+  --bub-glow:rgba(255,255,255,.15);
+  --close-hover:rgba(255,255,255,.06);
+  --scrollbar:rgba(255,255,255,.08);
+}
+
+/* ═══════════════════════════════════════════
+   SMOOTH TRANSITIONS
+   ═══════════════════════════════════════════ */
+body,
+.hdr,.q-card,.plot,.story,.detail,.sh-body,.sh-handle,
+.sc,.cb,.math,.gap,.hr,.dx-btn,.bn,.legend,
+.sec-t,.sec-b,.dn,.email,.gap-t,.sl,.bi{
+  transition:background .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text-1);-webkit-font-smoothing:antialiased;min-height:100vh;line-height:1.5}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* Teal accent bar */
+body::before{content:'';display:block;height:4px;background:var(--teal);position:fixed;top:0;left:0;right:0;z-index:100}
+
+/* ── Shell ─────────────────────────────────── */
+.shell{max-width:640px;margin:0 auto;padding:28px 16px 56px}
+@media(min-width:640px){.shell{max-width:740px;padding:36px 24px 64px}}
+@media(min-width:1100px){.shell{max-width:1160px;padding:44px 32px 72px}}
+
+/* ── Layout ────────────────────────────────── */
+.layout{display:block}
+@media(min-width:1100px){.layout.open{display:grid;grid-template-columns:1fr 450px;gap:28px;align-items:start}}
+
+/* ── Animations ────────────────────────────── */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes popUp{from{opacity:0;transform:translateX(-50%) scale(.96) translateY(6px)}to{opacity:1;transform:translateX(-50%) scale(1) translateY(0)}}
+@keyframes popDown{from{opacity:0;transform:translateX(-50%) scale(.96) translateY(-6px)}to{opacity:1;transform:translateX(-50%) scale(1) translateY(0)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.up{animation:rise .45s cubic-bezier(.25,.46,.45,.94) both}
+.up1{animation:rise .45s cubic-bezier(.25,.46,.45,.94) .06s both}
+.up2{animation:rise .45s cubic-bezier(.25,.46,.45,.94) .14s both}
+.up3{animation:rise .45s cubic-bezier(.25,.46,.45,.94) .24s both}
+.pop-up{animation:popUp .25s cubic-bezier(.16,1,.3,1) both}
+.pop-down{animation:popDown .25s cubic-bezier(.16,1,.3,1) both}
+.pop-in{animation:popUp .25s cubic-bezier(.16,1,.3,1) both}
+.fade{animation:fadeIn .2s ease both}
+
+/* ── Dark mode toggle ──────────────────────── */
+.dm-toggle{
+  position:fixed;top:14px;right:16px;z-index:101;
+  width:44px;height:24px;border-radius:12px;border:none;cursor:pointer;
+  background:rgba(0,0,0,.1);transition:background .3s ease;
+  display:flex;align-items:center;padding:2px;
+}
+html.dark .dm-toggle{background:rgba(255,255,255,.1)}
+.dm-toggle .knob{
+  width:20px;height:20px;border-radius:50%;
+  background:var(--card);box-shadow:var(--shadow-sm);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s ease;
+}
+html.dark .dm-toggle .knob{transform:translateX(20px);background:#1E293B}
+.dm-toggle svg{width:12px;height:12px;transition:opacity .3s}
+.dm-toggle .sun{color:#F59E0B;opacity:1}
+.dm-toggle .moon{color:#818CF8;opacity:0;position:absolute}
+html.dark .dm-toggle .sun{opacity:0}
+html.dark .dm-toggle .moon{opacity:1}
+
+/* ── Header ────────────────────────────────── */
+.hdr{background:var(--dark-green);border-radius:var(--r-lg);padding:24px 28px;margin-bottom:24px;position:relative;overflow:hidden}
+.hdr::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--teal)}
+.hdr-row{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px}
+.hdr-tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.hdr-title{font-size:clamp(22px,3.5vw,30px);font-weight:800;color:var(--text-inv);letter-spacing:-.02em;line-height:1.15;margin-top:4px}
+.hdr-sub{font-size:13px;color:var(--light-mint);margin-top:8px;font-weight:400;opacity:.8}
+.hdr-who{text-align:right}
+.hdr-name{font-size:14px;font-weight:700;color:var(--text-inv)}
+.hdr-role{font-size:11px;color:var(--light-mint);opacity:.7;font-weight:400}
+
+/* ── Quadrant Card ─────────────────────────── */
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:visible}
+
+/* Axis labels */
+.x-ax{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 0;margin-left:34px}
+.x-ax span{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+.x-ax .ax-t{color:var(--text-2);font-weight:800;font-size:11px;letter-spacing:.06em}
+.y-ax{display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:6px 0;width:34px;flex-shrink:0}
+.y-ax span{writing-mode:vertical-lr;transform:rotate(180deg);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+.y-ax .ax-t{color:var(--text-2);font-weight:800;font-size:11px;letter-spacing:.06em}
+
+/* Plot */
+.pw{display:flex}
+.plot{position:relative;flex:1;margin:8px 14px 14px 0;border-radius:var(--r-md);background:var(--plot-bg);border:1px solid var(--border-2);overflow:visible;aspect-ratio:4/3}
+@media(max-width:380px){.plot{aspect-ratio:1/1}}
+@media(min-width:768px){.plot{aspect-ratio:4/2.6}}
+@media(min-width:1100px){.plot{aspect-ratio:4/2.4}}
+
+/* Grid */
+.gv{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--grid)}
+.gh{position:absolute;top:50%;left:0;right:0;height:1px;background:var(--grid)}
+
+/* Zone tints */
+.zt{position:absolute}
+.zt-tl{left:0;top:0;width:50%;height:50%;background:var(--zt-green-lo);border-radius:var(--r-md) 0 0 0}
+.zt-tr{right:0;top:0;width:50%;height:50%;background:var(--zt-green-hi);border-radius:0 var(--r-md) 0 0}
+.zt-bl{left:0;bottom:0;width:50%;height:50%;background:var(--zt-amber);border-radius:0 0 0 var(--r-md)}
+.zt-br{right:0;bottom:0;width:50%;height:50%;background:var(--zt-red);border-radius:0 0 var(--r-md) 0}
+
+/* Zone labels */
+.zl{position:absolute;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+
+/* ── Bubbles ───────────────────────────────── */
+.b{position:absolute;transform:translate(-50%,-50%);border:none;background:none;cursor:pointer;padding:0;outline:none;z-index:3;transition:transform .22s cubic-bezier(.16,1,.3,1)}
+.b:hover{transform:translate(-50%,-50%) scale(1.14)}
+.b:focus-visible{outline:3px solid var(--teal);outline-offset:5px;border-radius:50%}
+.b.on{transform:translate(-50%,-50%) scale(1.16);z-index:12}
+.bc{border-radius:50%;display:flex;align-items:center;justify-content:center;border:2.5px solid var(--bub-border);box-shadow:var(--shadow-md);transition:box-shadow .22s ease,border-color .35s ease}
+.b.on .bc{box-shadow:var(--shadow-lg),0 0 0 3px var(--bub-glow)}
+.bi{color:var(--text-inv);font-weight:800;line-height:1;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.15)}
+.bn{display:block;text-align:center;font-size:11px;font-weight:700;color:var(--text-2);margin-top:5px;white-space:nowrap}
+
+/* ── Popover ───────────────────────────────── */
+.pv{position:absolute;z-index:40;border-radius:var(--r-md);padding:18px 22px;color:var(--text-inv);min-width:228px;max-width:280px;pointer-events:auto;box-shadow:var(--shadow-lg)}
+.pv::after{content:'';position:absolute;width:10px;height:10px;border-radius:2px;transform:rotate(45deg)}
+.pv-above{transform:translateX(-50%)}
+.pv-above::after{bottom:-5px;left:50%;margin-left:-5px}
+.pv-below{transform:translateX(-50%)}
+.pv-below::after{top:-5px;left:50%;margin-left:-5px}
+.pv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pv-name{font-weight:800;font-size:17px;letter-spacing:-.01em;line-height:1.2}
+.pv-zone{font-size:10px;opacity:.8;margin-top:2px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+.pv-stats{display:flex;gap:28px;margin-top:14px}
+.pv-n{font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.pv-l{font-size:10px;opacity:.7;margin-top:3px;font-weight:500}
+.pv-link{display:inline-flex;align-items:center;gap:5px;margin-top:14px;font-size:11px;font-weight:700;opacity:.85;cursor:pointer;transition:opacity .15s;letter-spacing:.02em}
+.pv-link:hover{opacity:1}
+.pv-x{background:none;border:none;color:rgba(255,255,255,.4);cursor:pointer;padding:2px;border-radius:4px;transition:color .15s;flex-shrink:0}
+.pv-x:hover{color:#fff}
+
+/* ── Legend ─────────────────────────────────── */
+.legend{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;padding:16px 0;font-size:11px;color:var(--text-3);font-weight:500}
+.ld{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}
+
+/* ── Team Story ────────────────────────────── */
+.story{background:var(--card);border:1px dashed var(--grid);border-radius:var(--r-md);padding:22px 24px;text-align:center;margin-top:20px;box-shadow:var(--shadow-sm)}
+.story-tag{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.story p{font-size:14px;color:var(--text-2);line-height:1.7;max-width:520px;margin:0 auto;font-weight:400}
+
+/* ── Detail Panel ──────────────────────────── */
+.detail{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden}
+@media(min-width:1100px){.detail{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto}}
+@media(max-width:1099px){.detail{margin-top:20px}}
+.detail::-webkit-scrollbar{width:3px}
+.detail::-webkit-scrollbar-thumb{background:var(--scrollbar);border-radius:3px}
+
+.da{height:4px;background:var(--teal)}
+.di{padding:24px 26px 32px}
+
+/* Header */
+.dh{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.dav{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:var(--text-inv);flex-shrink:0;box-shadow:var(--shadow-sm)}
+.dn{font-size:22px;font-weight:800;color:var(--text-1);line-height:1.15;letter-spacing:-.02em}
+.db{display:inline-block;font-size:10px;font-weight:700;padding:3px 11px;border-radius:999px;color:var(--text-inv);margin-top:4px;letter-spacing:.05em;text-transform:uppercase}
+.dx-btn{background:none;border:none;cursor:pointer;padding:8px;border-radius:var(--r);color:var(--text-3);transition:color .2s,background .2s;margin-left:auto}
+.dx-btn:hover{color:var(--text-1);background:var(--close-hover)}
+
+/* Stats */
+.sg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:24px}
+@media(min-width:480px){.sg{grid-template-columns:repeat(4,1fr)}}
+.sc{padding:11px 13px;border-radius:var(--r);border:1px solid var(--border-2)}
+.sc.g{border-left:3px solid var(--stat-g-bd);background:var(--stat-g-bg)}
+.sc.r{border-left:3px solid var(--stat-r-bd);background:var(--stat-r-bg)}
+.sc.n{border-left:3px solid var(--stat-n-bd);background:var(--stat-n-bg)}
+.sv{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:600;line-height:1.2}
+.sl{font-size:10px;color:var(--text-3);margin-top:3px;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+
+/* Sections */
+.sec-label{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}
+.sec-dot{width:7px;height:7px;border-radius:2px;flex-shrink:0}
+.sec-t{font-size:15px;font-weight:700;color:var(--text-1);line-height:1.4;margin-bottom:5px}
+.sec-b{font-size:13px;color:var(--text-2);line-height:1.7;font-weight:400}
+.sec{margin-bottom:22px}
+
+/* Coaching box */
+.cb{background:var(--dark-green);border-radius:var(--r-md);padding:20px 22px;margin-bottom:18px;position:relative;overflow:hidden}
+.cb::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--teal)}
+.cb .sec-label{color:var(--mint)}
+.cb .sec-dot{background:var(--mint)!important}
+.cb .sec-t{color:var(--text-inv)}
+.step{display:flex;gap:10px;margin-bottom:8px;font-size:13px;line-height:1.6}
+.step-n{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--mint);width:22px;flex-shrink:0;font-size:12px;padding-top:2px}
+.step-t{color:var(--light-mint);font-weight:400}
+
+/* Math */
+.math{background:var(--math-bg);border:1px solid var(--math-bd);border-radius:var(--r);padding:12px 16px;margin-bottom:16px}
+.math span{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:var(--green)}
+
+/* Gap */
+.gap{background:var(--gap-bg);border:1px solid var(--gap-bd);border-radius:var(--r);padding:14px 16px;margin-bottom:22px}
+.gap-t{font-size:13px;color:var(--gap-text);line-height:1.65;font-weight:400}
+
+/* Email */
+.email{font-size:12px;color:var(--text-3);font-style:italic;font-weight:400}
+
+/* Divider */
+.hr{height:1px;background:var(--grid);margin:0 0 22px}
+
+/* ── Mobile Sheet ──────────────────────────── */
+.sh-bg{position:fixed;inset:0;z-index:50;background:var(--overlay);backdrop-filter:blur(4px)}
+.sh-body{position:fixed;bottom:0;left:0;right:0;z-index:60;max-height:88vh;border-radius:20px 20px 0 0;overflow-y:auto;background:var(--card);border-top:1px solid var(--border);box-shadow:0 -10px 40px rgba(0,0,0,.15);animation:slideUp .35s cubic-bezier(.16,1,.3,1) both}
+.sh-handle{display:flex;justify-content:center;padding:10px 0 4px;position:sticky;top:0;background:var(--card);z-index:1;border-radius:20px 20px 0 0}
+.sh-handle div{width:36px;height:4px;border-radius:2px;background:var(--sheet-handle)}
+
+/* Body scroll lock */
+body.sheet-open{overflow:hidden}
+
+/* ── Print ─────────────────────────────────── */
+@media print{
+  body::before,.dm-toggle,.pv,.sh-bg,.sh-body{display:none!important}
+  html.dark{--bg:#fff;--card:#fff;--text-1:#111;--text-2:#555;--text-3:#888;--border:rgba(0,0,0,.1);--grid:rgba(0,0,0,.1);--dark-green:#103426;--teal:#00D2B9;--green:#0A7D5A;--red:#FF4635;--yellow:#E0B642;--mint:#3BE6B3;--light-mint:#B8EFE6}
+  .detail{position:static!important;max-height:none!important;break-inside:avoid}
+  .layout.open{display:block!important}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="module">
+import React from 'https://esm.sh/react@19?dev';
+import ReactDOM from 'https://esm.sh/react-dom@19/client?dev';
+const{useState,useEffect,useCallback,useRef}=React;
+const h=React.createElement;
+
+/* ── Zone palettes ─────────────────────────── */
+const Z={
+  green:{fill:'#0A7D5A',grad:'linear-gradient(135deg,#0A7D5A,#059669)',pop:'#0A7D5A'},
+  teal: {fill:'#00D2B9',grad:'linear-gradient(135deg,#00D2B9,#0ABFA0)',pop:'#0ABFA0'},
+  amber:{fill:'#E0B642',grad:'linear-gradient(135deg,#E0B642,#CA9E2C)',pop:'#B8912A'},
+  red:  {fill:'#FF4635',grad:'linear-gradient(135deg,#FF4635,#E5392B)',pop:'#D93425'},
+};
+
+/* ── Reps ──────────────────────────────────── */
+const REPS=[
+  {id:'casey',name:'Casey',z:Z.green,x:24,y:18,sz:54,zone:'Add Volume',
+    pv:[{v:'100%',l:'SA Rate'},{v:'$930K',l:'Pipeline'}],
+    stats:[{l:'SA Rate',v:'100%',s:'g'},{l:'Avg Opp',v:'$310K',s:'g'},{l:'Pipeline',v:'$930K',s:'g'},{l:'Activities',v:'110',s:'r'}],
+    dx:'Best outcomes. Lowest volume.',
+    detail:'Every meeting converts at the highest deal size. $930K pipeline from 110 activities. More than Taylor and Sebastian combined.',
+    rx:'More of what works. Protect the quality.',
+    steps:['Pull connect data on calls before prescribing changes','Prioritization audit: where is time being spent?','Add email and LinkedIn volume where already effective','Protect the qualification standard at all costs'],
+    math:'3 \u2192 6 SAs at $310K = $1.86M pipeline',
+    email:'B- / B: Most consistent across both sets'},
+  {id:'sebastian',name:'Sebastian',z:Z.teal,x:50,y:30,sz:44,zone:'Repoint Upmarket',
+    pv:[{v:'50%',l:'SA Rate'},{v:'$480K',l:'Pipeline'}],
+    stats:[{l:'SA Rate',v:'50%',s:'g'},{l:'Channels',v:'3 Active',s:'g'},{l:'Avg Opp',v:'$120K',s:'r'},{l:'Pipeline',v:'$480K',s:'n'}],
+    dx:'Right meetings. Wrong companies.',
+    detail:'Most balanced rep. All channels produce. 50% SA means AEs trust these meetings. Problem is $120K avg deal, lowest on team.',
+    rx:'Repoint, don\'t rebuild.',
+    steps:['Keep current outreach approach unchanged','Swap account list to enterprise targets','3-5 larger accounts per week for sequences','$120K \u2192 $180K = 50% pipeline increase'],
+    email:'B- / C-: Good with triggers, generic without'},
+  {id:'morgan',name:'Morgan',z:Z.amber,x:54,y:48,sz:36,zone:'Scale Strength',
+    pv:[{v:'13.3%',l:'LI Rate'},{v:'$298K',l:'Pipeline'}],
+    stats:[{l:'LI Mtg Rate',v:'13.3%',s:'g'},{l:'Call Rate',v:'2.1%',s:'n'},{l:'Status',v:'Ramp',s:'n'},{l:'Pipeline',v:'$298K',s:'n'}],
+    dx:'LinkedIn superpower on tiny volume.',
+    detail:'Ramping and already best on team at LinkedIn. 13.3% on only 15 touches. Double to 30 = ~4 LI meetings alone.',
+    rx:'Scale what\'s working. Teach the team.',
+    steps:['Document what works on LinkedIn','Double LI volume: 15 \u2192 30 touches','Transfer personalization skill to calls and email','Present LinkedIn approach at team meeting'],
+    email:'A- / C: Finance specialist, narrow range'},
+  {id:'jordan',name:'Jordan',z:Z.amber,x:28,y:68,sz:30,zone:'Diagnose First',
+    pv:[{v:'33%',l:'SA Rate'},{v:'$150K',l:'Pipeline'}],
+    stats:[{l:'Calls',v:'60',s:'r'},{l:'Call Mtg',v:'1.7%',s:'r'},{l:'SA Rate',v:'33%',s:'n'},{l:'Pipeline',v:'$150K',s:'n'}],
+    dx:'Data doesn\'t explain why.',
+    detail:'Everything low. But 33% SA shows quality when on. Email variance (C to A-) proves capability exists. Root cause unknown.',
+    gap:'Could be confidence, targeting, time management, or something personal. Each requires a different fix.',
+    rx:'Diagnose before prescribing.',
+    steps:['Pull 5 recordings, listen together','Read 20 emails side by side','Sit in on live prospecting block','Determine: confidence, targeting, or time mgmt?','Build plan from what observation reveals'],
+    email:'C / A-: Highest variance on team'},
+  {id:'taylor',name:'Taylor',z:Z.red,x:76,y:78,sz:42,zone:'Fix Quality',
+    pv:[{v:'10%',l:'SA Rate'},{v:'$210K',l:'Pipeline'}],
+    stats:[{l:'Call Mtg',v:'8.2%',s:'g'},{l:'Email Mtg',v:'0.8%',s:'r'},{l:'SA Rate',v:'10%',s:'r'},{l:'Pipeline',v:'$210K',s:'r'}],
+    dx:'Most activity. Least pipeline efficiency.',
+    detail:'270 touches, highest on team. Calls convert at 8.2% (best) but 10% SA means 9 of 10 meetings rejected. Email dead. LinkedIn zero.',
+    rx:'Fix qualification, not effort.',
+    steps:['Before booking: what is the business problem?','Who is the economic buyer?','Why now? No answer = no meeting.','Build out email + LinkedIn channels'],
+    email:'C+ / B-: Feature dumps, mis-levels buyers'},
+];
+
+/* ── SVG ───────────────────────────────────── */
+const XI=(s,c='currentColor')=>h('svg',{width:s,height:s,viewBox:'0 0 24 24',fill:'none',stroke:c,strokeWidth:2,strokeLinecap:'round'},h('path',{d:'M18 6 6 18'}),h('path',{d:'m6 6 12 12'}));
+const Chev=()=>h('svg',{width:12,height:12,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2.5,strokeLinecap:'round',strokeLinejoin:'round',style:{marginTop:1}},h('path',{d:'m9 18 6-6-6-6'}));
+const Sun=()=>h('svg',{className:'sun',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round'},h('circle',{cx:12,cy:12,r:5}),h('path',{d:'M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42'}));
+const Moon=()=>h('svg',{className:'moon',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round'},h('path',{d:'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'}));
+
+/* ── Hooks ─────────────────────────────────── */
+function useMedia(q){const[m,s]=useState(false);useEffect(()=>{const l=window.matchMedia(q);s(l.matches);const f=e=>s(e.matches);l.addEventListener('change',f);return()=>l.removeEventListener('change',f)},[q]);return m}
+
+/* ── Dark mode toggle ──────────────────────── */
+function DarkToggle(){
+  const[dark,setDark]=useState(()=>{
+    if(typeof window!=='undefined'){
+      const saved=localStorage.getItem('zbr-dark');
+      if(saved!==null) return saved==='true';
+      return window.matchMedia('(prefers-color-scheme:dark)').matches;
+    }
+    return false;
+  });
+  useEffect(()=>{
+    document.documentElement.classList.toggle('dark',dark);
+    localStorage.setItem('zbr-dark',dark);
+  },[dark]);
+  const label=dark?'Switch to light mode':'Switch to dark mode';
+  return h('button',{className:'dm-toggle','aria-label':label,title:label,
+    onClick:()=>setDark(d=>!d)},
+    h('div',{className:'knob'},Sun(),Moon()));
+}
+
+/* ── Bubble with initial letter ────────────── */
+function Bubble({rep,active,onClick,onFocus}){
+  const sz=Math.max(44,rep.sz);
+  const fontSize=Math.max(13,Math.round(sz*0.36));
+  return h('button',{onClick,onFocus,'aria-label':`${rep.name}: ${rep.zone}. ${rep.pv.map(p=>p.l+' '+p.v).join(', ')}`,
+    className:`b ${active?'on':''}`,
+    style:{left:`${rep.x}%`,top:`${rep.y}%`}},
+    h('span',{className:'bc',style:{width:sz,height:sz,background:rep.z.grad}},
+      h('span',{className:'bi',style:{fontSize}},rep.name[0])),
+    h('span',{className:'bn'},rep.name));
+}
+
+/* ── Popover with edge clamping ────────────── */
+function Pop({rep,onPlan,onClose,plotRef}){
+  const above=rep.y>42;
+  const pvRef=useRef(null);
+  const[shift,setShift]=useState(0);
+
+  useEffect(()=>{
+    const pv=pvRef.current;const plot=plotRef?.current;
+    if(!pv||!plot)return;
+    requestAnimationFrame(()=>{
+      const pr=plot.getBoundingClientRect();
+      const vr=pv.getBoundingClientRect();
+      const pad=8;
+      if(vr.left<pr.left+pad) setShift(pr.left+pad-vr.left);
+      else if(vr.right>pr.right-pad) setShift(pr.right-pad-vr.right);
+      else setShift(0);
+    });
+  },[rep.id]);
+
+  return h('div',{ref:pvRef,className:`pv ${above?'pop-down pv-above':'pop-up pv-below'}`,onClick:e=>e.stopPropagation(),
+    style:{background:rep.z.pop,left:`calc(${rep.x}% + ${shift}px)`,
+      [above?'bottom':'top']:`${above?(100-rep.y+7):(rep.y+7)}%`,
+      transform:'translateX(-50%)'}},
+    h('style',null,`.pv-above::after{background:${rep.z.pop};left:calc(50% - ${shift}px)}.pv-below::after{background:${rep.z.pop};left:calc(50% - ${shift}px)}`),
+    h('div',{className:'pv-head'},
+      h('div',null,h('div',{className:'pv-name'},rep.name),h('div',{className:'pv-zone'},rep.zone)),
+      h('button',{className:'pv-x',onClick:onClose,'aria-label':'Close'},XI(14,'rgba(255,255,255,.45)'))),
+    h('div',{className:'pv-stats'},
+      ...rep.pv.map((s,i)=>h('div',{key:i},h('div',{className:'pv-n'},s.v),h('div',{className:'pv-l'},s.l)))),
+    h('div',{className:'pv-link',onClick:onPlan},'View coaching plan',Chev()));
+}
+
+/* ── Detail ────────────────────────────────── */
+function DetailInner({rep,onClose}){
+  const vc=s=>s==='g'?'var(--green)':s==='r'?'var(--red)':'var(--text-2)';
+  return h('div',null,
+    h('div',{className:'da'}),
+    h('div',{className:'di'},
+      h('div',{className:'dh'},
+        h('div',{className:'dav',style:{background:rep.z.fill}},rep.name[0]),
+        h('div',{style:{flex:1,minWidth:0}},
+          h('h2',{className:'dn'},rep.name),
+          h('span',{className:'db',style:{background:rep.z.fill}},rep.zone)),
+        h('button',{className:'dx-btn',onClick:onClose,'aria-label':'Close'},XI(18))),
+      h('div',{className:'sg'},
+        ...rep.stats.map((st,i)=>
+          h('div',{key:i,className:`sc ${st.s}`},
+            h('div',{className:'sv',style:{color:vc(st.s)}},st.v),
+            h('div',{className:'sl'},st.l)))),
+      h('div',{className:'sec'},
+        h('div',{className:'sec-label',style:{color:'var(--red)'}},
+          h('span',{className:'sec-dot',style:{background:'var(--red)'}}),'Diagnosis'),
+        h('div',{className:'sec-t'},rep.dx),
+        h('p',{className:'sec-b'},rep.detail)),
+      rep.gap&&h('div',{className:'gap'},
+        h('div',{className:'sec-label',style:{color:'var(--yellow)',marginBottom:5}},
+          h('span',{className:'sec-dot',style:{background:'var(--yellow)'}}),'Missing Data'),
+        h('p',{className:'gap-t'},rep.gap)),
+      h('div',{className:'hr'}),
+      h('div',{className:'cb'},
+        h('div',{className:'sec-label'},
+          h('span',{className:'sec-dot'}),'Coaching Plan'),
+        h('div',{className:'sec-t'},rep.rx),
+        h('div',{style:{marginTop:12}},
+          ...rep.steps.map((s,i)=>
+            h('div',{key:i,className:'step'},
+              h('span',{className:'step-n'},`${i+1}.`),
+              h('span',{className:'step-t'},s))))),
+      rep.math&&h('div',{className:'math'},
+        h('span',null,rep.math)),
+      h('p',{className:'email'},`Email: ${rep.email}`)));
+}
+
+/* ── Sheet with scroll lock ───────────────── */
+function Sheet({rep,onClose}){
+  useEffect(()=>{
+    document.body.classList.add('sheet-open');
+    return()=>document.body.classList.remove('sheet-open');
+  },[]);
+  return h('div',null,
+    h('div',{className:'sh-bg fade',onClick:onClose}),
+    h('div',{className:'sh-body'},
+      h('div',{className:'sh-handle'},h('div')),
+      h(DetailInner,{rep,onClose})));
+}
+
+/* ── App ───────────────────────────────────── */
+function App(){
+  const[popRep,setPopRep]=useState(null);
+  const[detRep,setDetRep]=useState(null);
+  const[ready,setReady]=useState(false);
+  const lg=useMedia('(min-width:1100px)');
+  const plotRef=useRef(null);
+  useEffect(()=>{setReady(true)},[]);
+
+  const clickB=useCallback(r=>setPopRep(p=>p?.id===r.id?null:r),[]);
+  const focusB=useCallback(r=>setPopRep(r),[]);
+  const closePop=useCallback(()=>setPopRep(null),[]);
+  const viewPlan=useCallback(()=>{setDetRep(popRep);if(!lg)setPopRep(null)},[popRep,lg]);
+  const closeDet=useCallback(()=>{setDetRep(null);setPopRep(null)},[]);
+
+  useEffect(()=>{
+    if(!popRep)return;
+    const fn=e=>{if(!e.target.closest('.pv')&&!e.target.closest('.b'))setPopRep(null)};
+    document.addEventListener('pointerdown',fn);
+    return()=>document.removeEventListener('pointerdown',fn);
+  },[popRep]);
+
+  return h('div',{className:'shell'},
+
+    h(DarkToggle),
+
+    ready&&h('header',{className:'hdr up'},
+      h('div',{className:'hdr-row'},
+        h('div',null,
+          h('div',{className:'hdr-tag'},'ZBR Analysis'),
+          h('h1',{className:'hdr-title'},'Performance Quadrant')),
+        h('div',{className:'hdr-who'},
+          h('div',{className:'hdr-name'},'Steven Lopes'),
+          h('div',{className:'hdr-role'},'SDR Manager'))),
+      h('p',{className:'hdr-sub'},'Each rep gets a different coaching plan. Click a bubble to see why.')),
+
+    ready&&h('div',{className:`layout ${detRep?'open':''}`},
+
+      h('div',null,
+        h('div',{className:'q-card up1'},
+          h('div',{className:'x-ax'},
+            h('span',null,'Low'),
+            h('span',{className:'ax-t'},'Activity'),
+            h('span',null,'High')),
+          h('div',{className:'pw'},
+            h('div',{className:'y-ax'},
+              h('span',null,'High'),
+              h('span',{className:'ax-t'},'Quality'),
+              h('span',null,'Low')),
+            h('div',{className:'plot',ref:plotRef},
+              h('div',{className:'zt zt-tl'}),h('div',{className:'zt zt-tr'}),
+              h('div',{className:'zt zt-bl'}),h('div',{className:'zt zt-br'}),
+              h('div',{className:'gv'}),h('div',{className:'gh'}),
+              h('span',{className:'zl',style:{top:8,left:10,color:'var(--green)'}},'Add Volume'),
+              h('span',{className:'zl',style:{top:8,right:10,color:'var(--green)'}},'\u2605 Ideal State'),
+              h('span',{className:'zl',style:{bottom:8,left:10,color:'var(--yellow)'}},'Diagnose First'),
+              h('span',{className:'zl',style:{bottom:8,right:10,color:'var(--red)'}},'Fix Quality'),
+              ...REPS.map(r=>h(Bubble,{key:r.id,rep:r,active:popRep?.id===r.id||detRep?.id===r.id,onClick:()=>clickB(r),onFocus:()=>focusB(r)})),
+              popRep&&h(Pop,{rep:popRep,onPlan:viewPlan,onClose:closePop,plotRef})))),
+
+        h('div',{className:'legend up2'},
+          ...[{c:Z.green.fill,l:'High quality'},{c:Z.teal.fill,l:'Benchmark'},{c:Z.amber.fill,l:'Developing'},{c:Z.red.fill,l:'Attention'}].map((x,i)=>
+            h('span',{key:i,style:{display:'flex',alignItems:'center'}},
+              h('span',{className:'ld',style:{background:x.c}}),x.l)),
+          h('span',{style:{fontSize:11,color:'var(--text-3)'}},'Size = pipeline')),
+
+        !detRep&&h('div',{className:'story up3'},
+          h('div',{className:'story-tag'},'The Team Story'),
+          h('p',null,'Taylor creates the least valuable pipeline despite the most activity. Casey creates the most valuable despite the least. The opportunity is targeted coaching, not more volume.'))),
+
+      detRep&&lg&&h('div',null,h('div',{className:'detail pop-in'},h(DetailInner,{rep:detRep,onClose:closeDet}))),
+      detRep&&!lg&&h(Sheet,{rep:detRep,onClose:closeDet})));
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>
